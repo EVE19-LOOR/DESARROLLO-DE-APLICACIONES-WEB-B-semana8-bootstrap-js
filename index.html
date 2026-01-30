@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página Web Interactiva - Bootstrap & JS</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- CSS propio -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Estilo extra para el carrusel -->
+    <style>
+        .carousel-item img {
+            height: 400px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= ENCABEZADO ================= -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Mi Web</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ================= SECCIÓN PRINCIPAL ================= -->
+    <main class="container my-5" id="inicio">
+
+        <!-- ===== Carrusel ===== -->
+        <div id="carouselExample" class="carousel slide mb-5" data-bs-ride="carousel">
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1587829741301-dc798b83add3"
+                         class="d-block w-100"
+                         alt="Teclado">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1587825140708-dfaf72ae4b04"
+                         class="d-block w-100"
+                         alt="Mouse">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="data:image/jpeg;base64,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"
+                         class="d-block w-100"
+                         alt="Monitor">
+                </div>
+
+            </div>
+
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon"></span>
+            </button>
+
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+                <span class="carousel-control-next-icon"></span>
+            </button>
+        </div>
+
+        <!-- ===== Tabla de productos ===== -->
+        <section id="productos" class="mb-5">
+            <h2 class="text-center mb-4">Lista de Productos</h2>
+
+            <div class="table-responsive">
+                <table class="table table-striped table-bordered text-center">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>ID</th>
+                            <th>Producto</th>
+                            <th>Precio</th>
+                            <th>Stock</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Teclado</td>
+                            <td>$25</td>
+                            <td>Disponible</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Mouse</td>
+                            <td>$15</td>
+                            <td>Disponible</td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Monitor</td>
+                            <td>$180</td>
+                            <td>Agotado</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Botón interactivo ===== -->
+        <div class="text-center mb-5">
+            <button class="btn btn-warning btn-lg" onclick="mostrarAlerta()">
+                Haz clic aquí
+            </button>
+        </div>
+
+        <!-- ===== Formulario ===== -->
+        <section id="contacto">
+            <h2 class="text-center mb-4">Formulario de Contacto</h2>
+
+            <form id="formContacto" class="col-md-6 mx-auto">
+                <div class="mb-3">
+                    <label class="form-label">Nombre</label>
+                    <input type="text" id="nombre" class="form-control" required>
+                    <small class="text-danger" id="errorNombre"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Correo Electrónico</label>
+                    <input type="email" id="correo" class="form-control" required>
+                    <small class="text-danger" id="errorCorreo"></small>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Mensaje</label>
+                    <textarea id="mensaje" class="form-control" rows="4" required></textarea>
+                    <small class="text-danger" id="errorMensaje"></small>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Enviar Mensaje
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ================= PIE DE PÁGINA ================= -->
+    <footer class="bg-dark text-white text-center p-3 mt-5">
+        <p class="mb-1">© 2026 - Página Web Interactiva Evelin Loor</p>
+        <p class="mb-0">Síguenos en: Facebook | Instagram | Twitter</p>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JS propio -->
+    <script src="script.js"></script>
+
+</body>
+</html>
